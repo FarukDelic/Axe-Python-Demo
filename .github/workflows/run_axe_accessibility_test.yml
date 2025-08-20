@@ -1,0 +1,19 @@
+name: Run Axe Accessibility Test
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  run_axe_accessibility_test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Axe Accessibility Test
+        run: python main.py
